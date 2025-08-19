@@ -1,5 +1,5 @@
 <template>
-  
+
   <Header />
 
   <Banner />
@@ -16,7 +16,7 @@
             <div class="d-flex justify-content-between align-items-center">
               <h4 class="card-title m-0">{{ project.title }}</h4>
               <h4>
-                <span 
+                <span
                   :class="{
                     'badge bg-success': project.status,
                     'badge bg-warning text-dark': !project.status
@@ -28,7 +28,7 @@
             </div>
             <hr>
             <h4 class="card-text">
-              <span class="badge bg-dark">{{ project.label }}</span>  
+              <span class="badge bg-dark">{{ project.label }}</span>
               <br><br>
               <strong>重要性:</strong> {{ project.importance }}
               <br>
@@ -51,9 +51,9 @@
     </div>
     <div class="mt-4">
       <div class="flex justify-center">
-        <button 
-          v-for="link in projects.links" 
-          :key="link.label" 
+        <button
+          v-for="link in projects.links"
+          :key="link.label"
           :disabled="!link.url"
           @click="getPage(link.url)"
           class="mx-1 px-3 py-1 border rounded hover:bg-blue-500 hover:text-white"
@@ -70,7 +70,7 @@
   <br><br><br><br>
 
   <Footer />
-  
+
 </template>
 <script>
 import { Link } from '@inertiajs/vue3';

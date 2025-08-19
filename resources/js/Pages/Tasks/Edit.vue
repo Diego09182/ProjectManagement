@@ -1,5 +1,5 @@
 <template>
-  
+
   <Header />
 
   <Banner />
@@ -10,45 +10,45 @@
 
       <div class="mb-3">
         <label for="title" class="form-label">任務標題</label>
-        <input 
-          id="title" 
-          v-model="form.title" 
-          type="text" 
+        <input
+          id="title"
+          v-model="form.title"
+          type="text"
           class="form-control"
-          required 
+          required
         />
       </div>
 
       <div class="mb-3">
         <label for="content" class="form-label">任務內容</label>
-        <textarea 
-          id="content" 
-          v-model="form.content" 
+        <textarea
+          id="content"
+          v-model="form.content"
           class="form-control"
-          rows="3" 
+          rows="3"
           required>
         </textarea>
       </div>
 
       <div class="form-check mb-3">
-        <input 
-          id="status" 
-          type="checkbox" 
-          v-model="form.status" 
-          class="form-check-input" 
+        <input
+          id="status"
+          type="checkbox"
+          v-model="form.status"
+          class="form-check-input"
         />
         <label for="status" class="form-check-label">完成</label>
       </div>
 
       <div class="card-footer d-flex justify-content-between">
       <button type="submit" class="btn btn-dark">更新</button>
-        <Link 
-          :href="route('projects.show', { project: project.id })" 
+        <Link
+          :href="route('projects.show', { project: project.id })"
           class="btn btn-secondary ms-2">
           回到首頁
         </Link>
       </div>
-      
+
     </form>
   </div>
 

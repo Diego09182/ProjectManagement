@@ -8,7 +8,7 @@
     <div class="container mt-5">
       <h1 class="mb-4">創建專案</h1>
       <form @submit.prevent="submit">
-        
+
         <div class="mb-3">
           <label for="title" class="form-label">標題</label>
           <input id="title" v-model="form.title" type="text" class="form-control" />
@@ -68,12 +68,12 @@
         <div class="d-flex justify-content-end">
           <button type="submit" class="btn btn-dark">發布專案</button>
         </div>
-        
+
       </form>
     </div>
 
     <Footer />
-    
+
   </div>
 </template>
 
