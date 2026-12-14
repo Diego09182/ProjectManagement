@@ -15,6 +15,10 @@ class File extends Model
         'project_id',
     ];
 
+    protected $casts = [
+        'project_id' => 'integer',
+    ];
+
     public function project()
     {
         return $this->belongsTo(Project::class);

@@ -16,6 +16,11 @@ class Task extends Model
         'project_id',
     ];
 
+    protected $casts = [
+        'status' => 'boolean',
+        'project_id' => 'integer',
+    ];
+
     public function project()
     {
         return $this->belongsTo(Project::class);

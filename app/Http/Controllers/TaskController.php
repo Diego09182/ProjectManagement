@@ -32,11 +32,15 @@ class TaskController extends Controller
 
         $task = $project->tasks()->create($validated);
 
-        return redirect()->route('projects.show', $project);
+        return redirect('/projects/' . $project->id);
     }
 
     public function edit(Project $project, Task $task)
     {
+        if (!$project->tasks()->whereKey($task->id)->exists()) {
+            abort(404);
+        }
+
         return Inertia::render('Tasks/Edit', [
             'project' => $project,
             'task' => $task,
@@ -45,6 +49,10 @@ class TaskController extends Controller
 
     public function update(Request $request, Project $project, Task $task)
     {
+        if (!$project->tasks()->whereKey($task->id)->exists()) {
+            abort(404);
+        }
+
         $validated = $request->validate([
             'title' => 'required|string|max:10',
             'content' => 'nullable|string',
@@ -56,10 +64,10 @@ class TaskController extends Controller
             'content.string' => '內容必須是字串。',
             'status.boolean' => '狀態必須是布林值。',
         ]);
-        
+
         $task->update($validated);
 
-        return redirect()->route('projects.show', $project);
+        return redirect('/projects/' . $project->id);
     }
 
     public function complete(Request $request, Project $project, Task $task)
@@ -68,7 +76,7 @@ class TaskController extends Controller
             'status' => 'required|boolean',
         ]);
 
-        if ($task->project_id !== $project->id) {
+        if (!$project->tasks()->whereKey($task->id)->exists()) {
             return redirect()->back()->with('error', '這不是有效的任務！');
         }
 
@@ -79,10 +87,14 @@ class TaskController extends Controller
         return redirect()->back();
     }
 
-    public function destroy(Task $task)
+    public function destroy(Project $project, Task $task)
     {
+        if (!$project->tasks()->whereKey($task->id)->exists()) {
+            abort(404);
+        }
+
         $task->delete();
-        
+
         return redirect()->back();
     }
 }

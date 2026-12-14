@@ -64,7 +64,7 @@ class ProjectController extends Controller
         ]);
 
         Project::create($validated);
-        
+
         return redirect()->route('projects.index');
     }
 
@@ -76,12 +76,14 @@ class ProjectController extends Controller
     public function update(Request $request, Project $project)
     {
         $validated = $request->validate([
-            'title' => 'required|string|max:255',
-            'label' => 'nullable|string',
-            'importance' => 'required|integer',
+            'title' => 'required|string|max:15',
+            'label' => 'nullable|string|max:5',
+            'importance' => 'required|integer|min:1|max:5',
             'content' => 'nullable|string',
-            'status' => 'boolean',
-            'progress' => 'required|integer',
+            'status' => 'sometimes|boolean',
+            'progress' => 'required|integer|min:0|max:100',
+            'start_time' => 'nullable|date',
+            'finish_time' => 'nullable|date|after_or_equal:start_time',
         ], [
             'title.required' => '標題是必填的。',
             'title.string' => '標題必須是字串。',
@@ -95,15 +97,20 @@ class ProjectController extends Controller
             'status.boolean' => '狀態必須是布林值。',
             'progress.required' => '進度是必填的。',
             'progress.integer' => '進度必須是整數。',
+            'progress.min' => '進度不得小於 :min。',
+            'progress.max' => '進度不得大於 :max。',
+            'start_time.date' => '開始時間必須為有效日期格式。',
+            'finish_time.date' => '結束時間必須為有效日期格式。',
+            'finish_time.after_or_equal' => '結束時間必須大於或等於開始時間。',
         ]);
 
         $status = $validated['progress'] == 100 ? 1 : 0;
 
         $validated['status'] = $status;
 
-        $project->update($validated);   
+        $project->update($validated);
 
-        return redirect()->route('projects.index'); 
+        return redirect()->route('projects.index');
     }
 
     public function complete(Request $request, Project $project)
@@ -111,13 +118,13 @@ class ProjectController extends Controller
         $request->validate(
             [
                 'status' => 'required|boolean',
-                'progress' => 'required|numeric|min:0|max:100',
+                'progress' => 'required|integer|min:0|max:100',
             ],
             [
                 'status.required' => '狀態是必填的。',
                 'status.boolean' => '狀態必須是布林值。',
                 'progress.required' => '進度是必填的。',
-                'progress.numeric' => '進度必須是數值。',
+                'progress.integer' => '進度必須是整數。',
                 'progress.min' => '進度不得小於 :min。',
                 'progress.max' => '進度不得大於 :max。',
             ]
@@ -129,7 +136,7 @@ class ProjectController extends Controller
             'status' => $status,
             'progress' => $request->progress,
         ]);
-        
+
         return redirect()->back();
     }
 
