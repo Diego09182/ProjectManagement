@@ -2,13 +2,12 @@
 
 namespace Tests\Feature;
 
-use App\Models\File;
 use App\Models\Project;
 use App\Models\Task;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class ProjectManagementTest extends TestCase
@@ -101,7 +100,7 @@ class ProjectManagementTest extends TestCase
         $this->post(route('files.store', ['project' => $project]), [
             'project_id' => $project->id,
             'files' => [UploadedFile::fake()->create('one.txt', 10, 'text/plain')],
-        ])->assertRedirect('/projects/' . $project->id);
+        ])->assertRedirect('/projects/'.$project->id);
 
         $this->assertSame(5, $project->files()->count());
     }

@@ -5,14 +5,14 @@ namespace App\Http\Controllers;
 use App\Models\File;
 use App\Models\Project;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 
 class FileController extends Controller
 {
     public function download(File $file)
     {
-        if (!Storage::disk('public')->exists($file->path)) {
+        if (! Storage::disk('public')->exists($file->path)) {
             return redirect()->back()->with('error', '檔案不存在或已被刪除。');
         }
 
@@ -66,7 +66,7 @@ class FileController extends Controller
             ]);
         }
 
-        return redirect('/projects/' . (int) $validated['project_id'])
+        return redirect('/projects/'.(int) $validated['project_id'])
             ->with('success', '檔案上傳成功');
     }
 
@@ -76,7 +76,7 @@ class FileController extends Controller
             abort(404);
         }
 
-        if (!empty($file->path) && Storage::disk('public')->exists($file->path)) {
+        if (! empty($file->path) && Storage::disk('public')->exists($file->path)) {
             Storage::disk('public')->delete($file->path);
         }
 

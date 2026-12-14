@@ -32,12 +32,12 @@ class TaskController extends Controller
 
         $task = $project->tasks()->create($validated);
 
-        return redirect('/projects/' . $project->id);
+        return redirect('/projects/'.$project->id);
     }
 
     public function edit(Project $project, Task $task)
     {
-        if (!$project->tasks()->whereKey($task->id)->exists()) {
+        if (! $project->tasks()->whereKey($task->id)->exists()) {
             abort(404);
         }
 
@@ -49,7 +49,7 @@ class TaskController extends Controller
 
     public function update(Request $request, Project $project, Task $task)
     {
-        if (!$project->tasks()->whereKey($task->id)->exists()) {
+        if (! $project->tasks()->whereKey($task->id)->exists()) {
             abort(404);
         }
 
@@ -67,7 +67,7 @@ class TaskController extends Controller
 
         $task->update($validated);
 
-        return redirect('/projects/' . $project->id);
+        return redirect('/projects/'.$project->id);
     }
 
     public function complete(Request $request, Project $project, Task $task)
@@ -76,7 +76,7 @@ class TaskController extends Controller
             'status' => 'required|boolean',
         ]);
 
-        if (!$project->tasks()->whereKey($task->id)->exists()) {
+        if (! $project->tasks()->whereKey($task->id)->exists()) {
             return redirect()->back()->with('error', '這不是有效的任務！');
         }
 
@@ -89,7 +89,7 @@ class TaskController extends Controller
 
     public function destroy(Project $project, Task $task)
     {
-        if (!$project->tasks()->whereKey($task->id)->exists()) {
+        if (! $project->tasks()->whereKey($task->id)->exists()) {
             abort(404);
         }
 
